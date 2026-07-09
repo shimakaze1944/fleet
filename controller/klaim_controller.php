@@ -3,110 +3,110 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
+session_start();
+
+if (!isset($_SESSION['sess_usr_id'])) {
+    header("Location: ../index.php");
+    exit;
+}
+
 include "../db/koneksi.php";
+
+// Username dari session
+$nama = $_SESSION['sess_usr_username'];
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    // Ambil Data Form
     $tanggal = $_POST['tanggal_claim'];
-    $nama = trim($_POST['nama_pengguna']);
     $departemen = $_POST['departemen_pengguna'];
-    $kendaraan_id = (int) $_POST['kendaraan_id'];
+    $kendaraan_id = $_POST['kendaraan_id'];
+    $nopol_custom = trim($_POST['nopol_custom'] ?? "");
     $jenis_bbm = $_POST['jenis_bbm'];
     $nominal = (float) $_POST['nominal'];
     $jumlah_liter = (float) $_POST['jumlah_liter'];
 
-    // Ambil Data Kendaraan
-    $stmt = mysqli_prepare($conn, "
+    // Ambil data kendaraan
+    if ($kendaraan_id == "other") {
+
+        if ($nopol_custom == "") {
+            die("Nomor polisi kendaraan pribadi wajib diisi.");
+        }
+
+        $kendaraan = [
+            "kota" => $_POST['kota'],
+            "tipe" => $_POST['tipe'],
+            "nomor_polisi" => $nopol_custom
+        ];
+
+        $kendaraan_id = NULL;
+
+    } else {
+
+        $kendaraan_id = (int) $kendaraan_id;
+
+        $stmt = mysqli_prepare($conn, "
         SELECT
             id,
             nomor_polisi,
             kota,
-            tipe,
-            status
+            tipe
         FROM kendaraan
         WHERE id=?
     ");
 
-    if (!$stmt) {
-        die(mysqli_error($conn));
+        mysqli_stmt_bind_param($stmt, "i", $kendaraan_id);
+        mysqli_stmt_execute($stmt);
+
+        $result = mysqli_stmt_get_result($stmt);
+
+        if (mysqli_num_rows($result) == 0) {
+            die("Kendaraan tidak ditemukan.");
+        }
+
+        $kendaraan = mysqli_fetch_assoc($result);
+
+        $nopol_custom = NULL;
     }
-
-    mysqli_stmt_bind_param($stmt, "i", $kendaraan_id);
-    mysqli_stmt_execute($stmt);
-
-    $result = mysqli_stmt_get_result($stmt);
-
-    if (mysqli_num_rows($result) == 0) {
-        die("Kendaraan tidak ditemukan.");
-    }
-
-    $kendaraan = mysqli_fetch_assoc($result);
-
-    if ($kendaraan['status'] != "OUT") {
-        die("Kendaraan sedang tidak dipakai.");
-    }
-
-    // Cari transaksi yang masih OUT
-    $stmt = mysqli_prepare($conn, "
-        SELECT id
-        FROM transaksi_kendaraan
-        WHERE kendaraan_id=?
-        AND status_kendaraan='OUT'
-        ORDER BY id DESC
-        LIMIT 1
-    ");
-
-    mysqli_stmt_bind_param($stmt, "i", $kendaraan_id);
-    mysqli_stmt_execute($stmt);
-
-    $result = mysqli_stmt_get_result($stmt);
-
-    if (mysqli_num_rows($result) == 0) {
-        die("Transaksi kendaraan tidak ditemukan.");
-    }
-
-    $transaksi = mysqli_fetch_assoc($result);
-
-    $transaksi_id = $transaksi['id'];
 
     // Upload Foto KM
-    if (!isset($_FILES['foto_km']) || $_FILES['foto_km']['error'] != 0) {
-        die("Foto KM wajib diupload.");
+    $folderKM = "../upload/km/";
+
+    if (!is_dir($folderKM)) {
+        mkdir($folderKM, 0777, true);
     }
 
-    $extKM = strtolower(pathinfo($_FILES['foto_km']['name'], PATHINFO_EXTENSION));
-
-    $foto_km = time() . "_km_" . uniqid() . "." . $extKM;
+    $ext = strtolower(pathinfo($_FILES['foto_km']['name'], PATHINFO_EXTENSION));
+    $foto_km = time() . "_km_" . uniqid() . "." . $ext;
 
     if (
         !move_uploaded_file(
             $_FILES['foto_km']['tmp_name'],
-            "../upload/km/" . $foto_km
+            $folderKM . $foto_km
         )
     ) {
         die("Upload foto KM gagal.");
     }
 
     // Upload Foto Struk
-    if (!isset($_FILES['foto_struk']) || $_FILES['foto_struk']['error'] != 0) {
-        die("Foto struk wajib diupload.");
+    $folderStruk = "../upload/struk/";
+
+    if (!is_dir($folderStruk)) {
+        mkdir($folderStruk, 0777, true);
     }
 
-    $extStruk = strtolower(pathinfo($_FILES['foto_struk']['name'], PATHINFO_EXTENSION));
-
-    $foto_struk = time() . "_struk_" . uniqid() . "." . $extStruk;
+    $ext = strtolower(pathinfo($_FILES['foto_struk']['name'], PATHINFO_EXTENSION));
+    $foto_struk = time() . "_struk_" . uniqid() . "." . $ext;
 
     if (
         !move_uploaded_file(
             $_FILES['foto_struk']['tmp_name'],
-            "../upload/struk/" . $foto_struk
+            $folderStruk . $foto_struk
         )
     ) {
         die("Upload foto struk gagal.");
     }
 
-    // Simpan Claim BBM
+    // Simpan Claim
     $stmt = mysqli_prepare($conn, "
         INSERT INTO claim_bbm
         (
@@ -116,8 +116,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             kota,
             tipe_kendaraan,
             nomor_polisi,
+            nopol_custom,
             kendaraan_id,
-            transaksi_id,
             jenis_bbm,
             nominal,
             jumlah_liter,
@@ -125,26 +125,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             foto_struk
         )
         VALUES
-        (
-            ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
-        )
+        (?,?,?,?,?,?,?,?,?,?,?,?,?)
     ");
-
-    if (!$stmt) {
-        die(mysqli_error($conn));
-    }
 
     mysqli_stmt_bind_param(
         $stmt,
-        "ssssssiisdsss",
+        "sssssssisdsss",
         $tanggal,
         $nama,
         $departemen,
         $kendaraan['kota'],
         $kendaraan['tipe'],
         $kendaraan['nomor_polisi'],
+        $nopol_custom,
         $kendaraan_id,
-        $transaksi_id,
         $jenis_bbm,
         $nominal,
         $jumlah_liter,
@@ -159,7 +153,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     echo "
     <script>
         alert('Claim BBM berhasil disimpan.');
-        window.location='../index.php';
+        window.location='../home.php';
     </script>
     ";
 }

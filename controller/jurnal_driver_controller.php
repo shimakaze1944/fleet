@@ -41,10 +41,19 @@ $ext = strtolower(pathinfo($_FILES['foto_km_awal']['name'], PATHINFO_EXTENSION))
 
 $foto_km_awal = time() . "_awal_" . uniqid() . "." . $ext;
 
-move_uploaded_file(
-    $_FILES['foto_km_awal']['tmp_name'],
-    "../upload/jurnal/km_awal/" . $foto_km_awal
-);
+$folder = __DIR__ . "/../upload/jurnal/km_awal/";
+
+if (!is_dir($folder)) {
+    die("Folder tidak ditemukan: " . $folder);
+}
+
+$tujuan = $folder . $foto_km_awal;
+
+if (!move_uploaded_file($_FILES['foto_km_awal']['tmp_name'], $tujuan)) {
+    echo "<pre>";
+    print_r($_FILES['foto_km_awal']);
+    die("Upload KM Awal gagal");
+}
 
 // Upload KM Akhir
 $ext = strtolower(pathinfo($_FILES['foto_km_akhir']['name'], PATHINFO_EXTENSION));
@@ -106,6 +115,12 @@ if (isset($_POST['tujuan'])) {
         $tujuan = $_POST['tujuan'][$i];
         $datang = $_POST['jam_datang'][$i];
         $pulang = $_POST['jam_pulang'][$i];
+        $latitude = $_POST['latitude'][$i] ?? null;
+        $longitude = $_POST['longitude'][$i] ?? null;
+
+        if (empty($latitude) || empty($longitude)) {
+            die("Silakan ambil lokasi GPS untuk tujuan ke-" . ($i + 1));
+        }
 
         $foto = "";
 
@@ -134,22 +149,26 @@ if (isset($_POST['tujuan'])) {
                 tujuan,
                 jam_datang,
                 jam_pulang,
+                latitude,
+                longitude,
                 foto_tujuan
             )
             VALUES
             (
-                ?,?,?,?,?,?
+                ?,?,?,?,?,?,?,?
             )
         ");
 
         mysqli_stmt_bind_param(
             $stmtDetail,
-            "iissss",
+            "iisssdds",
             $jurnal_id,
             $urutan,
             $tujuan,
             $datang,
             $pulang,
+            $latitude,
+            $longitude,
             $foto
         );
 

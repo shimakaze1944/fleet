@@ -4,18 +4,19 @@ const btnTambah = document.getElementById("btnTambah");
 let jumlahTujuan = 0;
 
 function tambahTujuan() {
-  if (jumlahTujuan >= 8) {
-    alert("Maksimal 8 tujuan.");
-    return;
-  }
 
-  jumlahTujuan++;
+    if (jumlahTujuan >= 8) {
+        alert("Maksimal 8 tujuan.");
+        return;
+    }
 
-  const div = document.createElement("div");
+    jumlahTujuan++;
 
-  div.className = "tujuan";
+    const div = document.createElement("div");
 
-  div.innerHTML = `
+    div.className = "tujuan";
+
+    div.innerHTML = `
         <hr>
 
         <h3>Tujuan ${jumlahTujuan}</h3>
@@ -26,6 +27,20 @@ function tambahTujuan() {
             name="tujuan[]"
             required
         >
+        <br><br>
+
+        <input type="hidden" name="latitude[]">
+        <input type="hidden" name="longitude[]">
+
+        <button
+            type="button"
+            class="ambilLokasi"
+        >
+            Ambil Lokasi GPS
+        </button>
+
+        <span class="statusGPS"></span>
+
         <br><br>
 
         <label>Jam Datang</label><br>
@@ -54,18 +69,71 @@ function tambahTujuan() {
         >
         <br><br>
 
-        <button type="button" class="hapus">
+        <button
+            type="button"
+            class="hapus"
+        >
             Hapus Tujuan
         </button>
 
         <br><br>
     `;
 
-  div.querySelector(".hapus").addEventListener("click", function () {
-    div.remove();
-  });
+    div.querySelector(".hapus").addEventListener("click", function () {
+        div.remove();
+    });
 
-  listTujuan.appendChild(div);
+    div.querySelector(".ambilLokasi").addEventListener("click", function () {
+
+        const btn = this;
+        const status = div.querySelector(".statusGPS");
+
+        if (!navigator.geolocation) {
+            alert("Browser tidak mendukung GPS.");
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerText = "Mengambil Lokasi...";
+
+        navigator.geolocation.getCurrentPosition(
+
+            function(position){
+
+                div.querySelector('input[name="latitude[]"]').value =
+                    position.coords.latitude;
+
+                div.querySelector('input[name="longitude[]"]').value =
+                    position.coords.longitude;
+
+                status.innerHTML = " ✅ Lokasi berhasil diambil";
+
+                btn.disabled = false;
+                btn.innerText = "Ambil Lokasi GPS";
+
+            },
+
+            function(){
+
+                alert("Gagal mengambil GPS.");
+
+                btn.disabled = false;
+                btn.innerText = "Ambil Lokasi GPS";
+
+            },
+
+            {
+                enableHighAccuracy: true,
+                timeout: 10000,
+                maximumAge: 0
+            }
+
+        );
+
+    });
+
+    listTujuan.appendChild(div);
+
 }
 
 btnTambah.addEventListener("click", tambahTujuan);

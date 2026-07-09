@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Jul 06, 2026 at 12:30 AM
+-- Generation Time: Jul 09, 2026 at 07:26 PM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -42,6 +42,7 @@ CREATE TABLE `claim_bbm` (
   `foto_struk` varchar(255) NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `kendaraan_id` int(11) DEFAULT NULL,
+  `nopol_custom` varchar(20) DEFAULT NULL,
   `transaksi_id` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -49,9 +50,10 @@ CREATE TABLE `claim_bbm` (
 -- Dumping data for table `claim_bbm`
 --
 
-INSERT INTO `claim_bbm` (`id`, `tanggal_claim`, `nama_pengguna`, `departemen_pengguna`, `kota`, `tipe_kendaraan`, `nomor_polisi`, `jenis_bbm`, `nominal`, `jumlah_liter`, `foto_km`, `foto_struk`, `created_at`, `kendaraan_id`, `transaksi_id`) VALUES
-(1, '2026-07-05', 'abc', 'Marketing', 'Surabaya', 'R2', 'L 5988 BBG', 'Pertalite', 10000.00, 1.00, '1783275379_km_6a4a9f73cc3ec.jpeg', '1783275379_struk_6a4a9f73cc56e.jpeg', '2026-07-05 18:16:19', 10, 5),
-(2, '2026-07-05', 'abc', 'Operation', 'Surabaya', 'R2', 'L 5988 BBG', 'Pertalite', 20000.00, 2.00, '1783275467_km_6a4a9fcb38671.jpeg', '1783275467_struk_6a4a9fcb3898c.jpeg', '2026-07-05 18:17:47', 10, 5);
+INSERT INTO `claim_bbm` (`id`, `tanggal_claim`, `nama_pengguna`, `departemen_pengguna`, `kota`, `tipe_kendaraan`, `nomor_polisi`, `jenis_bbm`, `nominal`, `jumlah_liter`, `foto_km`, `foto_struk`, `created_at`, `kendaraan_id`, `nopol_custom`, `transaksi_id`) VALUES
+(1, '2026-07-05', 'abc', 'Marketing', 'Surabaya', 'R2', 'L 5988 BBG', 'Pertalite', 10000.00, 1.00, '1783275379_km_6a4a9f73cc3ec.jpeg', '1783275379_struk_6a4a9f73cc56e.jpeg', '2026-07-05 18:16:19', 10, NULL, 5),
+(2, '2026-07-05', 'abc', 'Operation', 'Surabaya', 'R2', 'L 5988 BBG', 'Pertalite', 20000.00, 2.00, '1783275467_km_6a4a9fcb38671.jpeg', '1783275467_struk_6a4a9fcb3898c.jpeg', '2026-07-05 18:17:47', 10, NULL, 5),
+(3, '2026-07-09', 'Dini', 'HRD', 'Surabaya', 'R2', 'L1234ABC', 'Pertalite', 20000.00, 2.00, '1783613946_km_6a4fc9fa563f7.jpeg', '1783613946_struk_6a4fc9fa56564.jpeg', '2026-07-09 16:19:06', NULL, 'L1234ABC', NULL);
 
 -- --------------------------------------------------------
 
@@ -152,6 +154,31 @@ INSERT INTO `kendaraan` (`id`, `merk`, `tipe`, `nomor_polisi`, `kota`, `status`,
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `tbl_user`
+--
+
+CREATE TABLE `tbl_user` (
+  `usr_id` int(11) NOT NULL,
+  `usr_username` varchar(50) NOT NULL,
+  `usr_pass` varchar(255) NOT NULL,
+  `usr_status` enum('admin','driver','user') NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `tbl_user`
+--
+
+INSERT INTO `tbl_user` (`usr_id`, `usr_username`, `usr_pass`, `usr_status`, `created_at`) VALUES
+(1, 'Dini', '$2y$10$/PDZGzDYek4GC0076XHyz.0ojaoX1gqgOABO3Cy2Evle.ZScxWrvW', 'admin', '2026-07-07 13:46:58'),
+(2, 'Carfin', '$2y$10$/PDZGzDYek4GC0076XHyz.0ojaoX1gqgOABO3Cy2Evle.ZScxWrvW', 'admin', '2026-07-07 13:46:58'),
+(3, 'Roji', '$2y$10$/PDZGzDYek4GC0076XHyz.0ojaoX1gqgOABO3Cy2Evle.ZScxWrvW', 'driver', '2026-07-07 13:46:58'),
+(4, 'Udin', '$2y$10$/PDZGzDYek4GC0076XHyz.0ojaoX1gqgOABO3Cy2Evle.ZScxWrvW', 'driver', '2026-07-07 13:46:58'),
+(5, 'Alfian', '$2y$10$/PDZGzDYek4GC0076XHyz.0ojaoX1gqgOABO3Cy2Evle.ZScxWrvW', 'user', '2026-07-07 13:46:58');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `transaksi_kendaraan`
 --
 
@@ -218,6 +245,13 @@ ALTER TABLE `kendaraan`
   ADD UNIQUE KEY `nomor_polisi` (`nomor_polisi`);
 
 --
+-- Indexes for table `tbl_user`
+--
+ALTER TABLE `tbl_user`
+  ADD PRIMARY KEY (`usr_id`),
+  ADD UNIQUE KEY `usr_username` (`usr_username`);
+
+--
 -- Indexes for table `transaksi_kendaraan`
 --
 ALTER TABLE `transaksi_kendaraan`
@@ -232,7 +266,7 @@ ALTER TABLE `transaksi_kendaraan`
 -- AUTO_INCREMENT for table `claim_bbm`
 --
 ALTER TABLE `claim_bbm`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `jurnal_driver`
@@ -251,6 +285,12 @@ ALTER TABLE `jurnal_driver_detail`
 --
 ALTER TABLE `kendaraan`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+
+--
+-- AUTO_INCREMENT for table `tbl_user`
+--
+ALTER TABLE `tbl_user`
+  MODIFY `usr_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `transaksi_kendaraan`
