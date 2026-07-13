@@ -7,12 +7,12 @@ include "../db/koneksi.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $tanggal = $_POST['tanggal'];
+    $tanggal_pinjam = date("Y-m-d H:i:s");
     $nama = trim($_POST['nama']);
     $departemen = $_POST['departemen'];
     $kendaraan_id = (int) $_POST['kendaraan_id'];
     $tujuan = trim($_POST['tujuan']);
-    $km_awal = (int) $_POST['km_awal'];
+    $km_awal = (float) $_POST['km_awal'];
 
     // Ambil data kendaraan
     $stmt = mysqli_prepare($conn, "
@@ -60,8 +60,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $stmt = mysqli_prepare($conn, "
         INSERT INTO transaksi_kendaraan
         (
-            tanggal,
+            tanggal_pinjam,
             nama,
+            nama2,
             departemen,
             kota,
             tipe_kendaraan,
@@ -74,7 +75,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         )
         VALUES
         (
-            ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'OUT'
+            ?, ?, NULL, ?, ?, ?, ?, ?, ?, ?, ?, 'OUT'
         )
     ");
 
@@ -84,8 +85,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     mysqli_stmt_bind_param(
         $stmt,
-        "sssssissis",
-        $tanggal,
+        "sssssissds",
+        $tanggal_pinjam,
         $nama,
         $departemen,
         $kendaraan['kota'],

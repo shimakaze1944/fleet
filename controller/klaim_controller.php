@@ -17,15 +17,18 @@ $nama = $_SESSION['sess_usr_username'];
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $tanggal = $_POST['tanggal_claim'];
-    $departemen = $_POST['departemen_pengguna'];
-    $kendaraan_id = $_POST['kendaraan_id'];
-    $nopol_custom = trim($_POST['nopol_custom'] ?? "");
-    $jenis_bbm = $_POST['jenis_bbm'];
-    $nominal = (float) $_POST['nominal'];
-    $jumlah_liter = (float) $_POST['jumlah_liter'];
+    $tanggal       = $_POST['tanggal_claim'];
+    $departemen    = $_POST['departemen_pengguna'];
+    $kendaraan_id  = $_POST['kendaraan_id'];
+    $nopol_custom  = trim($_POST['nopol_custom'] ?? "");
+    $jenis_bbm     = $_POST['jenis_bbm'];
+    $nominal       = (float) $_POST['nominal'];
+    $jumlah_liter  = (float) $_POST['jumlah_liter'];
 
-    // Ambil data kendaraan
+    // Default sesuai QA
+    $status = "OPEN";
+
+    // Ambil Data Kendaraan
     if ($kendaraan_id == "other") {
 
         if ($nopol_custom == "") {
@@ -45,14 +48,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $kendaraan_id = (int) $kendaraan_id;
 
         $stmt = mysqli_prepare($conn, "
-        SELECT
-            id,
-            nomor_polisi,
-            kota,
-            tipe
-        FROM kendaraan
-        WHERE id=?
-    ");
+            SELECT
+                id,
+                nomor_polisi,
+                kota,
+                tipe
+            FROM kendaraan
+            WHERE id=?
+        ");
 
         mysqli_stmt_bind_param($stmt, "i", $kendaraan_id);
         mysqli_stmt_execute($stmt);
@@ -76,6 +79,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     $ext = strtolower(pathinfo($_FILES['foto_km']['name'], PATHINFO_EXTENSION));
+
     $foto_km = time() . "_km_" . uniqid() . "." . $ext;
 
     if (
@@ -95,6 +99,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     $ext = strtolower(pathinfo($_FILES['foto_struk']['name'], PATHINFO_EXTENSION));
+
     $foto_struk = time() . "_struk_" . uniqid() . "." . $ext;
 
     if (
@@ -121,16 +126,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             jenis_bbm,
             nominal,
             jumlah_liter,
+            status,
+            keterangan,
+            updated_at,
             foto_km,
             foto_struk
         )
         VALUES
-        (?,?,?,?,?,?,?,?,?,?,?,?,?)
+        (
+            ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, NULL, ?, ?
+        )
     ");
+
+    if (!$stmt) {
+        die(mysqli_error($conn));
+    }
 
     mysqli_stmt_bind_param(
         $stmt,
-        "sssssssisdsss",
+        "sssssssisddsss",
         $tanggal,
         $nama,
         $departemen,
@@ -142,6 +156,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $jenis_bbm,
         $nominal,
         $jumlah_liter,
+        $status,
         $foto_km,
         $foto_struk
     );

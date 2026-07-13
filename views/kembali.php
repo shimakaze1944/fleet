@@ -11,6 +11,13 @@
 
 <body>
     <?php
+    session_start();
+
+    if (!isset($_SESSION['sess_usr_username'])) {
+        header("Location: ../index.php");
+        exit;
+    }
+
     include "../db/koneksi.php";
     ?>
     <h2>KEMBALIKAN KENDARAAN</h2>
@@ -58,11 +65,18 @@
             <p><b>Tanggal :</b> <span id="tanggal"></span></p>
         </div>
         <br><br>
+        <!-- <label>Nama Pengembali</label><br>
+        <input type="text" name="nama2" required> -->
+        <p><strong>Pengembali :</strong> <?= $_SESSION['sess_usr_username']; ?></p>
+        <br><br>
         <label>KM Akhir</label><br>
-        <input type="number" name="km_akhir" min="0" required>
+        <input type="number" name="km_akhir" min="0" step="0.1" required>
         <br><br>
         <label>Foto Speedometer Akhir</label><br>
         <input type="file" name="foto" accept="image/*" capture="environment" required>
+        <br><br>
+        <label>Keterangan</label><br>
+        <textarea name="keterangan" rows="4" maxlength="1000" placeholder="Catatan kondisi kendaraan"></textarea>
         <br><br>
         <button type="submit">
             KEMBALIKAN

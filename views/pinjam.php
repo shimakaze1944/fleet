@@ -13,10 +13,6 @@
     <h2>PINJAM KENDARAAN</h2>
 
     <form method="POST" action="../controller/pinjam_controller.php" enctype="multipart/form-data">
-        <!-- Tanggal -->
-        <label>Tanggal</label><br>
-        <input type="date" name="tanggal" value="<?= date('Y-m-d'); ?>" required>
-        <br><br>
         <!-- Nama -->
         <label>Nama</label><br>
         <input type="text" name="nama" required>
@@ -63,7 +59,7 @@
         <br><br>
         <!-- KM Awal -->
         <label>KM Awal</label><br>
-        <input type="number" name="km_awal" min="0" required>
+        <input type="number" name="km_awal" min="0" step="0.1" required>
         <br><br>
         <!-- Foto -->
         <label>Foto Speedometer Awal</label><br>

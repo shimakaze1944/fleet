@@ -1,5 +1,14 @@
 <?php
 
+session_start();
+
+if (!isset($_SESSION['sess_usr_username'])) {
+    header("Location: ../index.php");
+    exit;
+}
+
+$nama2 = $_SESSION['sess_usr_username'];
+
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
@@ -7,8 +16,9 @@ include "../db/koneksi.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $kendaraan_id = (int)$_POST['kendaraan_id'];
-    $km_akhir     = (int)$_POST['km_akhir'];
+    $kendaraan_id = (int) $_POST['kendaraan_id'];
+    $km_akhir = (float) $_POST['km_akhir'];
+    $keterangan = trim($_POST['keterangan']);
 
     // Cari transaksi yang masih OUT
     $stmt = mysqli_prepare($conn, "
@@ -25,17 +35,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $result = mysqli_stmt_get_result($stmt);
 
-    if(mysqli_num_rows($result)==0){
+    if (mysqli_num_rows($result) == 0) {
         die("Transaksi tidak ditemukan.");
     }
 
     $transaksi = mysqli_fetch_assoc($result);
 
     $transaksi_id = $transaksi['id'];
-    $km_awal      = $transaksi['km_awal'];
+    $km_awal = $transaksi['km_awal'];
 
     // VALIDASI KM
-    if($km_akhir < $km_awal){
+    if ($km_akhir < $km_awal) {
 
         echo "
         <script>
@@ -47,7 +57,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     // Upload Foto
-    if(!isset($_FILES['foto']) || $_FILES['foto']['error'] != 0){
+    if (!isset($_FILES['foto']) || $_FILES['foto']['error'] != 0) {
         die("Foto speedometer wajib diupload.");
     }
 
@@ -55,19 +65,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $ext = strtolower(pathinfo($_FILES['foto']['name'], PATHINFO_EXTENSION));
 
-    $foto_akhir = time()."_".uniqid().".".$ext;
+    $foto_akhir = time() . "_" . uniqid() . "." . $ext;
 
-    if(!move_uploaded_file(
-        $_FILES['foto']['tmp_name'],
-        $folder.$foto_akhir
-    )){
+    if (
+        !move_uploaded_file(
+            $_FILES['foto']['tmp_name'],
+            $folder . $foto_akhir
+        )
+    ) {
         die("Upload foto gagal.");
     }
 
+    $tanggal_kembali = date("Y-m-d H:i:s");
+
     // Update transaksi
-    $stmt = mysqli_prepare($conn,"
+    $stmt = mysqli_prepare($conn, "
         UPDATE transaksi_kendaraan
         SET
+            tanggal_kembali=?,
+            nama2=?,
+            keterangan=?,
             km_akhir=?,
             foto_akhir=?,
             status_kendaraan='IN'
@@ -76,24 +93,27 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     mysqli_stmt_bind_param(
         $stmt,
-        "isi",
+        "sssdsi",
+        $tanggal_kembali,
+        $nama2,
+        $keterangan,
         $km_akhir,
         $foto_akhir,
         $transaksi_id
     );
 
-    if(!mysqli_stmt_execute($stmt)){
+    if (!mysqli_stmt_execute($stmt)) {
         die(mysqli_stmt_error($stmt));
     }
 
     // Update status kendaraan
-    $stmt = mysqli_prepare($conn,"
+    $stmt = mysqli_prepare($conn, "
         UPDATE kendaraan
         SET status='AVAILABLE'
         WHERE id=?
     ");
 
-    mysqli_stmt_bind_param($stmt,"i",$kendaraan_id);
+    mysqli_stmt_bind_param($stmt, "i", $kendaraan_id);
     mysqli_stmt_execute($stmt);
 
     echo "

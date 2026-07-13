@@ -13,8 +13,8 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
 $tanggal = date("Y-m-d");
 $nama_driver = trim($_POST['nama_driver']);
 $kendaraan_id = (int) $_POST['kendaraan_id'];
-$km_awal = (int) $_POST['km_awal'];
-$km_akhir = (int) $_POST['km_akhir'];
+$km_awal = (float) $_POST['km_awal'];
+$km_akhir = (float) $_POST['km_akhir'];
 
 // Ambil Data Kendaraan
 $stmt = mysqli_prepare($conn, "
