@@ -4,107 +4,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pakai Kendaraan - Fleet</title>
-
+    <title>Pakai Kendaraan</title>
     <link rel="stylesheet" href="../css/style.css">
-
-    <style>
-        body{
-            font-family: Arial, Helvetica, sans-serif;
-            background:#f5f6fa;
-            margin:0;
-            padding:0;
-        }
-
-        .container{
-            width:90%;
-            max-width:500px;
-            margin:60px auto;
-            background:#fff;
-            padding:30px;
-            border-radius:12px;
-            box-shadow:0 5px 15px rgba(0,0,0,.1);
-        }
-
-        h2{
-            text-align:center;
-            margin-bottom:30px;
-        }
-
-        .menu{
-            display:flex;
-            flex-direction:column;
-            gap:15px;
-        }
-
-        .menu button{
-            padding:15px;
-            font-size:16px;
-            cursor:pointer;
-            border:none;
-            border-radius:8px;
-            transition:.2s;
-        }
-
-        .btn-pinjam{
-            background:#198754;
-            color:white;
-        }
-
-        .btn-pinjam:hover{
-            background:#157347;
-        }
-
-        .btn-kembali{
-            background:#0d6efd;
-            color:white;
-        }
-
-        .btn-kembali:hover{
-            background:#0b5ed7;
-        }
-
-        .btn-home{
-            background:#6c757d;
-            color:white;
-        }
-
-        .btn-home:hover{
-            background:#5c636a;
-        }
-    </style>
-
+    <link rel="stylesheet" href="../css/pakai.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
 
 <body>
-
-<div class="container">
-
-    <h2>Pakai Kendaraan</h2>
-
-    <div class="menu">
-
-        <button
-            class="btn-pinjam"
-            onclick="location.href='pinjam.php'">
-            Pinjam Kendaraan
-        </button>
-
-        <button
-            class="btn-kembali"
-            onclick="location.href='kembali.php'">
-            Kembalikan Kendaraan
-        </button>
-
-        <button
-            class="btn-home"
-            onclick="location.href='../index.php'">
-            Kembali ke Home
-        </button>
-
+    <div class="page-container">
+        <div class="page-header">
+            <a href="../home.php" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                Kembali
+            </a>
+            <h1>Pakai Kendaraan</h1>
+            <p>
+                Kelola peminjaman dan pengembalian kendaraan operasional.
+            </p>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-card green" onclick="location.href='pinjam.php'">
+                <div class="menu-icon">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <h3>Pinjam Kendaraan</h3>
+                <p>
+                    Lakukan peminjaman kendaraan operasional.
+                </p>
+            </div>
+            <div class="menu-card blue" onclick="location.href='kembali.php'">
+                <div class="menu-icon">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </div>
+                <h3>Kembalikan Kendaraan</h3>
+                <p>
+                    Proses pengembalian kendaraan yang sedang dipakai.
+                </p>
+            </div>
+        </div>
     </div>
-
-</div>
-
 </body>
+
 </html>

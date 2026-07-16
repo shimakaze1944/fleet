@@ -20,86 +20,50 @@ if ($_SESSION['sess_usr_status'] != "admin") {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laporan</title>
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .container {
-
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-
-        }
-
-        .card {
-
-            width: 250px;
-            padding: 20px;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-            text-align: center;
-
-        }
-
-        .card a {
-
-            display: block;
-            margin-top: 15px;
-            padding: 10px;
-            background: #007bff;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-
-        }
-
-        .card a:hover {
-
-            opacity: 0.8;
-
-        }
-    </style>
+    <link rel="stylesheet" href="../css/laporan.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
 
 <body>
-    <h2>Laporan</h2>
-    <div class="container">
-        <div class="card">
-            <h3>
-                Laporan Kendaraan
-            </h3>
-            <p>
-                Riwayat pemakaian kendaraan
-            </p>
-            <a href="laporan_kendaraan.php">
-                Lihat
-            </a>
+
+    <body>
+        <div class="page-container">
+            <div class="page-header">
+                <a href="../home.php" class="back-btn">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Kembali
+                </a>
+                <h1>Laporan</h1>
+                <p>
+                    Pilih jenis laporan yang ingin ditampilkan.
+                </p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-card" onclick="location.href='laporan_kendaraan.php'">
+                    <i class="fa-solid fa-car-side"></i>
+                    <h3>Laporan Kendaraan</h3>
+                    <span>
+                        Riwayat pemakaian kendaraan perusahaan.
+                    </span>
+                </div>
+                <div class="menu-card" onclick="location.href='laporan_claim_bbm.php'">
+                    <i class="fa-solid fa-gas-pump"></i>
+                    <h3>Laporan Claim BBM</h3>
+                    <span>
+                        Data seluruh pengajuan dan approval claim BBM.
+                    </span>
+                </div>
+                <div class="menu-card" onclick="location.href='laporan_jurnal_driver.php'">
+                    <i class="fa-solid fa-route"></i>
+                    <h3>Jurnal Driver</h3>
+                    <span>
+                        Riwayat aktivitas dan perjalanan driver.
+                    </span>
+                </div>
+            </div>
         </div>
-        <div class="card">
-            <h3>
-                Laporan Claim BBM
-            </h3>
-            <p>
-                Data klaim bahan bakar
-            </p>
-            <a href="laporan_claim_bbm.php">
-                Lihat
-            </a>
-        </div>
-        <div class="card">
-            <h3>
-                Laporan Jurnal Driver
-            </h3>
-            <p>
-                Aktivitas perjalanan driver
-            </p>
-            <a href="laporan_jurnal_driver.php">
-                Lihat
-            </a>
-        </div>
-    </div>
-    <br><br>
-    <button onclick="location.href='../home.php'">
-        Kembali
-    </button>
+    </body>
 </body>
 
 </html>

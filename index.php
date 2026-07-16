@@ -6,28 +6,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FLEET</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 
 <body>
-    <div class="wrapper">
-
-        <div class="container">
-            <form id="login-form" method="post">
-                <div class="form-group">
-                    <input type="text" placeholder="Username" name="lgn_user" id="lgn_user" maxlength="50"
-                        autocomplete="off" required>
+    <div class="login-page">
+        <div class="login-left">
+            <div class="overlay"></div>
+            <div class="login-brand">
+                <h1>FLEET</h1>
+                <p>
+                    Fleet Management System
+                </p>
+                <span>
+                    Kelola kendaraan operasional lebih mudah,
+                    cepat dan efisien.
+                </span>
+            </div>
+        </div>
+        <div class="login-right">
+            <div class="login-card">
+                <h2>Selamat Datang</h2>
+                <p class="subtitle">
+                    Silakan login menggunakan akun Anda
+                </p>
+                <form id="login-form" method="post">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" placeholder="Masukkan username" name="lgn_user" id="lgn_user" maxlength="50"
+                            autocomplete="off" required>
+                    </div>
+                    <div class="form-group password-box">
+                        <label>Password</label>
+                        <input type="password" placeholder="Masukkan password" name="lgn_pass" id="lgn_pass"
+                            maxlength="50" autocomplete="off" required>
+                        <i class="fa fa-eye toggle-password" toggle="#lgn_pass"></i>
+                    </div>
+                    <button type="submit" id="login-btn">
+                        Login
+                    </button>
+                </form>
+                <div class="copyright">
+                    © 2026 Fleet Management
                 </div>
-
-                <div class="form-group password-box">
-                    <input type="password" placeholder="Password" name="lgn_pass" id="lgn_pass" maxlength="50"
-                        autocomplete="off" required>
-                    <i class="fa fa-eye toggle-password" toggle="#lgn_pass"></i>
-                </div>
-
-                <button type="submit" id="login-btn">Login</button>
-            </form>
+            </div>
         </div>
     </div>
     <script>

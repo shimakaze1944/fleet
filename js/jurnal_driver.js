@@ -71,15 +71,16 @@ function tambahTujuan() {
 
         <button
             type="button"
-            class="hapus"
+            class="btn-danger hapusTujuan"
         >
+        <i class="fa-solid fa-trash"></i>
             Hapus Tujuan
         </button>
 
         <br><br>
     `;
 
-    div.querySelector(".hapus").addEventListener("click", function () {
+    div.querySelector(".hapusTujuan").addEventListener("click", function () {
         div.remove();
     });
 

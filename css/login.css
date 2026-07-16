@@ -1,0 +1,138 @@
+/* Login Page */
+
+.login-page {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* LEFT */
+
+.login-left {
+  flex: 1;
+  position: relative;
+  background: linear-gradient(135deg, #165dff, #0e42b5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* .login-left {
+  background:
+    url("../image/fleet-login.png") no-repeat center bottom,
+    linear-gradient(135deg, #165dff, #0e42b5);
+  background-size: 70%, cover;
+} */
+
+.login-left::before {
+  content: "";
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  top: -200px;
+  left: -150px;
+}
+
+.login-left::after {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  bottom: -150px;
+  right: -120px;
+}
+
+.login-brand {
+  position: relative;
+  color: white;
+  width: 70%;
+}
+
+.login-brand h1 {
+  font-size: 64px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.login-brand p {
+  color: white;
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+.login-brand span {
+  font-size: 18px;
+  line-height: 32px;
+  opacity: 0.9;
+}
+
+/* RIGHT */
+
+.login-right {
+  width: 480px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: white;
+}
+
+.login-card {
+  width: 380px;
+}
+
+.login-card h2 {
+  margin-bottom: 10px;
+  color: #111827;
+}
+
+.subtitle {
+  margin-bottom: 35px;
+  color: #6b7280;
+}
+
+.form-group {
+  margin-bottom: 22px;
+  position: relative;
+}
+
+.password-box {
+  position: relative;
+}
+
+.password-box i {
+  position: absolute;
+  right: 18px;
+  top: 48px;
+  cursor: pointer;
+  color: #888;
+}
+
+#login-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 14px;
+  background: #165dff;
+  border: none;
+  color: white;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#login-btn:hover {
+  background: #0e42b5;
+  transform: translateY(-2px);
+}
+
+.copyright {
+  margin-top: 35px;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 13px;
+}

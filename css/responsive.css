@@ -1,0 +1,180 @@
+@media (max-width: 900px) {
+  .login-left {
+    display: none;
+  }
+
+  .login-right {
+    width: 100%;
+  }
+
+  .login-card {
+    width: 90%;
+    max-width: 380px;
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 992px) {
+  .dashboard {
+    padding: 20px;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 18px;
+  }
+
+  /* Topbar */
+  .topbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .topbar h1 {
+    font-size: 30px;
+  }
+
+  .topbar p {
+    font-size: 14px;
+    margin-top: 4px;
+  }
+
+  .user-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+
+  .logout-btn {
+    width: auto;
+    margin: 0;
+    padding: 10px 14px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+
+  /* Welcome */
+
+  .welcome-card {
+    margin-top: 20px;
+    padding: 22px;
+  }
+
+  .welcome-card h2 {
+    font-size: 22px;
+  }
+
+  .welcome-card p {
+    font-size: 14px;
+  }
+
+  /* Menu */
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .menu-card {
+    padding: 22px;
+  }
+
+  .menu-card i {
+    font-size: 34px;
+  }
+
+  .menu-card h3 {
+    font-size: 18px;
+  }
+
+  .menu-card span {
+    font-size: 14px;
+  }
+  .avatar {
+    display: none !important;
+  }
+
+  .user-profile {
+    display: none;
+  }
+
+  .user-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .user-text {
+    text-align: right;
+  }
+
+  .user-text strong {
+    display: block;
+    font-size: 18px;
+  }
+
+  .user-text small {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #777;
+  }
+
+  .logout-btn {
+    margin-top: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+}
+
+/* VERY SMALL MOBILE */
+
+@media (max-width: 480px) {
+  .dashboard {
+    padding: 12px;
+  }
+
+  .topbar h1 {
+    font-size: 26px;
+  }
+
+  .topbar p {
+    font-size: 14px;
+  }
+
+  .avatar {
+    width: 46px;
+    height: 46px;
+    font-size: 18px;
+  }
+
+  .logout-btn {
+    padding: 12px;
+
+    font-size: 14px;
+  }
+
+  .welcome-card {
+    padding: 18px;
+  }
+
+  .welcome-card h2 {
+    font-size: 20px;
+  }
+
+  .menu-card {
+    padding: 20px;
+  }
+}

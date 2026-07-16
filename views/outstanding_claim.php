@@ -23,154 +23,119 @@ $sql = mysqli_query($conn, "
     <meta charset="UTF-8">
     <title>Outstanding Klaim BBM</title>
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        table th,
-        table td {
-            border: 1px solid #ccc;
-            padding: 8px;
-            text-align: center;
-        }
-
-        table th {
-            background: #f2f2f2;
-        }
-
-        .btn {
-            padding: 7px 12px;
-            border: none;
-            cursor: pointer;
-            border-radius: 4px;
-        }
-
-        .btn-primary {
-            background: #0d6efd;
-            color: #fff;
-        }
-
-        .status-open {
-            color: #d97706;
-            font-weight: bold;
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, .4);
-        }
-
-        .modal-content {
-            background: white;
-            width: 400px;
-            margin: 8% auto;
-            padding: 20px;
-            border-radius: 8px;
-        }
-
-        .close {
-            float: right;
-            font-size: 22px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-    </style>
+    <link rel="stylesheet" href="../css/laporan.css">
+    <link rel="stylesheet" href="../css/modal.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
 
 <body>
-    <h2>OUTSTANDING KLAIM BBM</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>No</th>
-                <th>Tanggal</th>
-                <th>Nama</th>
-                <th>Departemen</th>
-                <th>Kota</th>
-                <th>No Polisi</th>
-                <th>BBM</th>
-                <th>Nominal</th>
-                <th>Liter</th>
-                <th>Status</th>
-                <th>Aksi</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php
-            $no = 1;
-            while ($row = mysqli_fetch_assoc($sql)) {
-                ?>
-                <tr>
-                    <td>
-                        <?= $no++; ?>
-                    </td>
-                    <td>
-                        <?= date('d-m-Y', strtotime($row['tanggal_claim'])); ?>
-                    </td>
-                    <td>
-                        <?= htmlspecialchars($row['nama_pengguna']); ?>
-                    </td>
-                    <td>
-                        <?= htmlspecialchars($row['departemen_pengguna']); ?>
-                    </td>
-                    <td>
-                        <?= htmlspecialchars($row['kota']); ?>
-                    </td>
-                    <td>
-                        <?= htmlspecialchars($row['nomor_polisi']); ?>
-                    </td>
-                    <td>
-                        <?= htmlspecialchars($row['jenis_bbm']); ?>
-                    </td>
-                    <td>Rp
-                        <?= number_format($row['nominal'], 0, ',', '.'); ?>
-                    </td>
-                    <td>
-                        <?= number_format($row['jumlah_liter'], 1); ?>
-                    </td>
-                    <td class="status-open">
-                        <?= $row['status']; ?>
-                    </td>
-                    <td>
-                        <button class="btn btn-primary" onclick="openModal(<?= $row['id']; ?>)">
-                            Ubah Status
-                        </button>
-                    </td>
-                </tr>
-            <?php } ?>
-            <?php if (mysqli_num_rows($sql) == 0) { ?>
-                <tr>
-                    <td colspan="11">
-                        Tidak ada outstanding klaim BBM.
-                    </td>
-                </tr>
-            <?php } ?>
-        </tbody>
-    </table>
-    <br>
-    <button onclick="history.back()">
-        Kembali
-    </button>
-
+    <div class="page-container">
+        <div class="page-header">
+            <a href="../home.php" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                Kembali
+            </a>
+            <h1>Outstanding Claim BBM</h1>
+            <p>
+                Daftar klaim BBM yang masih menunggu approval.
+            </p>
+        </div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Tanggal</th>
+                        <th>Nama</th>
+                        <th>Dept</th>
+                        <th>Kota</th>
+                        <th>Nopol</th>
+                        <th>BBM</th>
+                        <th>Nominal</th>
+                        <th>Liter</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php
+                    $no = 1;
+                    while ($row = mysqli_fetch_assoc($sql)) {
+                        ?>
+                        <tr>
+                            <td>
+                                <?= $no++; ?>
+                            </td>
+                            <td>
+                                <?= date('d-m-Y', strtotime($row['tanggal_claim'])); ?>
+                            </td>
+                            <td>
+                                <?= htmlspecialchars($row['nama_pengguna']); ?>
+                            </td>
+                            <td>
+                                <?= htmlspecialchars($row['departemen_pengguna']); ?>
+                            </td>
+                            <td>
+                                <?= htmlspecialchars($row['kota']); ?>
+                            </td>
+                            <td>
+                                <?= htmlspecialchars($row['nomor_polisi']); ?>
+                            </td>
+                            <td>
+                                <?= htmlspecialchars($row['jenis_bbm']); ?>
+                            </td>
+                            <td>Rp
+                                <?= number_format($row['nominal'], 0, ',', '.'); ?>
+                            </td>
+                            <td>
+                                <?= number_format($row['jumlah_liter'], 1); ?>
+                            </td>
+                            <td>
+                                <span class="badge badge-open">
+                                    <?= $row['status']; ?>
+                                </span>
+                            </td>
+                            <td>
+                                <button class="btn-primary" onclick="openModal(<?= $row['id']; ?>)">
+                                    Approval
+                                </button>
+                            </td>
+                        </tr>
+                    <?php } ?>
+                    <?php if (mysqli_num_rows($sql) == 0) { ?>
+                        <tr>
+                            <td colspan="11" class="text-center">
+                                <i class="fa-regular fa-circle-check"></i>
+                                <br><br>
+                                Tidak ada outstanding claim.
+                            </td>
+                        </tr>
+                    <?php } ?>
+                </tbody>
+            </table>
+        </div>
+        <div class="button-group">
+            <button type="button" class="btn-secondary" onclick="location.href='laporan.php'">
+                Kembali
+            </button>
+        </div>
+    </div>
 
     <!-- Modal Ubah-->
     <div id="statusModal" class="modal">
         <div class="modal-content">
             <span class="close" onclick="closeModal()">&times;</span>
-            <h3>Ubah Status Klaim</h3>
+            <h3>
+                <i class="fa-solid fa-circle-check"></i>
+                Ubah Status Klaim
+            </h3>
             <form id="statusForm" method="POST" action="../controller/update_status_claim.php">
                 <input type="hidden" id="claim_id" name="claim_id">
                 <label>Status</label>
                 <br>
                 <select id="status" name="status" onchange="toggleKeterangan()" required>
-                    <option value="">Pilih Status</option>
+                    <option value="">Pilih hasil approval</option>
                     <option value="CLOSE">CLOSE</option>
                     <option value="REJECTED">REJECT</option>
                 </select>
@@ -180,10 +145,11 @@ $sql = mysqli_query($conn, "
                     <textarea id="keterangan" name="keterangan" rows="4" maxlength="1000"></textarea>
                 </div>
                 <br>
-                <button type="submit" class="btn btn-primary">
+                <button type="submit" class="btn-primary">
+                    <i class="fa-solid fa-floppy-disk"></i>
                     Simpan
                 </button>
-                <button type="button" onclick="closeModal()">
+                <button type="button" class="btn-secondary" onclick="closeModal()">
                     Batal
                 </button>
             </form>
@@ -193,7 +159,7 @@ $sql = mysqli_query($conn, "
     <script>
         function openModal(id) {
             document.getElementById("claim_id").value = id;
-            document.getElementById("statusModal").style.display = "block";
+            document.getElementById("statusModal").style.display = "flex";
         }
 
         function closeModal() {

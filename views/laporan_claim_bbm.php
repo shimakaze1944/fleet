@@ -50,136 +50,180 @@ $data = mysqli_query($conn, $query);
     <meta charset="UTF-8">
     <title>Laporan Claim BBM</title>
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            border: 1px solid #ddd;
-            padding: 8px;
-            text-align: center;
-        }
-
-        th {
-            background: #eee;
-        }
-        .filter {
-
-            padding: 15px;
-            border: 1px solid #ddd;
-            margin-bottom: 20px;
-        }
-
-        .summary {
-            margin: 15px 0;
-            font-weight: bold;
-        }
-    </style>
+    <link rel="stylesheet" href="../css/laporan.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
 
 <body>
-    <h2>
-        Laporan Claim BBM
-    </h2>
-    <div class="filter">
-        <form method="GET">
-            <label>
-                Tanggal Awal
-            </label>
-            <input type="date" name="tanggal_awal" value="<?= $tanggal_awal ?>">
-            <label>
-                Tanggal Akhir
-            </label>
-            <input type="date" name="tanggal_akhir" value="<?= $tanggal_akhir ?>">
-            <label>
-                Nama Pengguna
-            </label>
-            <input type="text" name="nama" value="<?= htmlspecialchars($nama); ?>" placeholder="Cari nama">
-            <button type="submit">
-                Filter
-            </button>
-            <a href="export/export_claim_bbm.php">
-                Export Excel
+    <div class="page-container">
+        <div class="page-header">
+            <a href="laporan.php" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                Kembali
             </a>
-        </form>
-    </div>
-    <?php
-    $total_nominal = 0;
-    $total_liter = 0;
-    ?>
-    <table>
-        <tr>
-            <th>No</th>
-            <th>Tanggal</th>
-            <th>Nama</th>
-            <th>Departemen</th>
-            <th>Kendaraan</th>
-            <th>Nopol</th>
-            <th>Jenis BBM</th>
-            <th>Nominal</th>
-            <th>Liter</th>
-        </tr>
+            <h1>Laporan Claim BBM</h1>
+        </div>
+        <!-- Filter -->
+        <div class="filter-card">
+            <form method="GET" class="filter-grid">
+                <div class="form-group">
+                    <label>Tanggal Awal</label>
+                    <input type="date" name="tanggal_awal" value="<?= $tanggal_awal ?>">
+                </div>
+                <div class="form-group">
+                    <label>Tanggal Akhir</label>
+                    <input type="date" name="tanggal_akhir" value="<?= $tanggal_akhir ?>">
+                </div>
+                <div class="form-group">
+                    <label>Nama</label>
+                    <input type="text" name="nama" value="<?= htmlspecialchars($nama); ?>" placeholder="Cari pengguna">
+                </div>
+                <br>
+                <div class="button-filter">
+                    <button class="btn-primary">
+                        <i class="fa fa-filter"></i>
+                        Filter
+                    </button>
+                    <a href="export/export_claim_bbm.php" class="btn-success">
+                        <i class="fa-solid fa-file-excel"></i>
+                        Export Excel
+                    </a>
+
+                    <!-- <a href="export/export_claim_bbm.php?
+                        tanggal_awal=<?= urlencode($tanggal_awal) ?>
+                        &tanggal_akhir=<?= urlencode($tanggal_akhir) ?>
+                        &nama=<?= urlencode($nama) ?>"
+                        class="btn-success">
+                        <i class="fa-solid fa-file-excel"></i>
+                        Export Excel
+                    </a> -->
+
+                </div>
+            </form>
+        </div>
         <?php
-        $no = 1;
-        while ($row = mysqli_fetch_assoc($data)) {
-            $total_nominal += $row['nominal'];
-            $total_liter += $row['jumlah_liter'];
-            ?>
-            <tr>
-                <td>
-                    <?= $no++; ?>
-                </td>
-                <td>
-                    <?= $row['tanggal_claim']; ?>
-                </td>
-                <td>
-                    <?= htmlspecialchars($row['nama_pengguna']); ?>
-                </td>
-                <td>
-                    <?= $row['departemen_pengguna']; ?>
-                </td>
-                <td>
+        $total_nominal = 0;
+        $total_liter = 0;
+        ?>
+        <div class="table-card">
+            <div class="table-responsive">
+                <table>
+                    <tr>
+                        <th>No</th>
+                        <th>Tanggal</th>
+                        <th>Nama</th>
+                        <th>Departemen</th>
+                        <th>Kendaraan</th>
+                        <th>Nopol</th>
+                        <th>Jenis BBM</th>
+                        <th>Nominal</th>
+                        <th>Liter</th>
+                        <th>Status</th>
+                        <th>Tanggal Approval</th>
+                    </tr>
                     <?php
-                    if ($row['kendaraan_id'] != null) {
-                        echo $row['merk'];
-                    } else {
-                        echo "Kendaraan Pribadi";
+                    $no = 1;
+                    while ($row = mysqli_fetch_assoc($data)) {
+                        $total_nominal += $row['nominal'];
+                        $total_liter += $row['jumlah_liter'];
+                        ?>
+                        <tr>
+                            <td>
+                                <?= $no++; ?>
+                            </td>
+                            <td>
+                                <?= $row['tanggal_claim']; ?>
+                            </td>
+                            <td>
+                                <?= htmlspecialchars($row['nama_pengguna']); ?>
+                            </td>
+                            <td>
+                                <?= $row['departemen_pengguna']; ?>
+                            </td>
+                            <td>
+                                <?php
+                                if ($row['kendaraan_id'] != null) {
+                                    echo $row['merk'];
+                                } else {
+                                    echo "Kendaraan Pribadi";
+                                }
+                                ?>
+                            </td>
+                            <td>
+                                <?php
+                                if ($row['kendaraan_id']) {
+                                    echo htmlspecialchars($row['nomor_polisi']);
+                                } else {
+                                    echo htmlspecialchars($row['nopol_custom']);
+                                }
+                                ?>
+                            </td>
+                            <td>
+                                <?= $row['jenis_bbm']; ?>
+                            </td>
+                            <td>
+                                Rp
+                                <?= number_format($row['nominal'], 0, ",", "."); ?>
+                            </td>
+                            <td>
+                                <?= number_format($row['jumlah_liter'], 2); ?>
+                                L
+                            </td>
+                            <td>
+                                <?php
+                                switch ($row['status']) {
+                                    case "OPEN":
+                                        echo '<span class="badge badge-open">OPEN</span>';
+                                        break;
+
+                                    case "CLOSE":
+                                        echo '<span class="badge badge-approved">APPROVED</span>';
+                                        break;
+
+                                    case "REJECTED":
+                                        echo '<span class="badge badge-rejected">REJECTED</span>';
+                                        break;
+                                }
+                                ?>
+                            </td>
+                            <td>
+                                <?php
+                                if (!empty($row['updated_at'])) {
+                                    echo date("d-m-Y H:i", strtotime($row['updated_at']));
+                                } else {
+                                    echo "-";
+                                }
+                                ?>
+                            </td>
+                        </tr>
+                        <?php
                     }
                     ?>
-                </td>
-                <td>
-                    <?= $row['nomor_polisi']; ?>
-                </td>
-                <td>
-                    <?= $row['jenis_bbm']; ?>
-                </td>
-                <td>
-                    Rp
-                    <?= number_format($row['nominal'], 0, ",", "."); ?>
-                </td>
-                <td>
-                    <?= number_format($row['jumlah_liter'], 2); ?>
-                    L
-                </td>
-            </tr>
-            <?php
-        }
-        ?>
-    </table>
-    <br>
-    <div class="summary">
-        Total Nominal :
-        Rp
-        <?= number_format($total_nominal, 0, ",", "."); ?>
+                </table>
+            </div>
+        </div>
         <br>
-        Total Liter :
-        <?= number_format($total_liter, 2); ?> L
+        <div class="summary-grid">
+            <div class="summary-card">
+                <h3>Total Nominal</h3>
+                <h2>
+                    Rp <?= number_format($total_nominal, 0, ",", "."); ?>
+                </h2>
+            </div>
+            <div class="summary-card">
+                <h3>Total Liter</h3>
+                <h2>
+                    <?= number_format($total_liter, 2); ?> L
+                </h2>
+            </div>
+        </div>
+        <div class="button-group">
+            <button type="button" class="btn-secondary" onclick="location.href='laporan.php'">
+                Kembali
+            </button>
+        </div>
     </div>
-    <button onclick="location.href='laporan.php'">
-        Kembali
-    </button>
 </body>
 
 </html>
