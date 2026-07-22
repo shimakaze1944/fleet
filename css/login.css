@@ -89,6 +89,12 @@
   color: #111827;
 }
 
+.login-image{
+  width: 150px;
+  height: auto;
+  padding-bottom: 25px;
+}
+
 .subtitle {
   margin-bottom: 35px;
   color: #6b7280;

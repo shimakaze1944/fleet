@@ -28,6 +28,9 @@
         </div>
         <div class="login-right">
             <div class="login-card">
+                <div class="login-image">
+                    <img src="image/logo-circle.webp" alt="logo-biru-circle">
+                </div>
                 <h2>Selamat Datang</h2>
                 <p class="subtitle">
                     Silakan login menggunakan akun Anda
